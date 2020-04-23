@@ -4,9 +4,4 @@ hal_server_domain(hal_usb_default, hal_usb)
 type hal_usb_default_exec, exec_type, vendor_file_type, file_type;
 init_daemon_domain(hal_usb_default)
 
-#User build bringup changes
-
-allow init hal_usb_default_exec:file { getattr open read execute map };
-allow hal_usb_default hal_usb_default_exec:file { entrypoint open read execute getattr map };
-type_transition init hal_usb_default_exec:process hal_usb_default;
-allow init hal_usb_default_exec:process transition;
+domain_trans(init, init_exec, hal_usb_default)
