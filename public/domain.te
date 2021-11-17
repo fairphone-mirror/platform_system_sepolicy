@@ -1370,7 +1370,6 @@ neverallow {
   coredomain
   -init
   -ueventd
-  -system_app
   -vold
   -system_writes_mnt_vendor_violators
 } mnt_vendor_file:dir *;
