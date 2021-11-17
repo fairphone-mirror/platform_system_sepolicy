@@ -4,4 +4,4 @@
 ### server.
 ###
 
-type system_app, domain;
+type system_app, domain, system_writes_mnt_vendor_violators;
