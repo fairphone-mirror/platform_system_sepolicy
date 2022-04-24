@@ -100,3 +100,7 @@ allow platform_app app_data_file:lnk_file create_file_perms;
 
 # app domains which access /dev/fuse should not run as platform_app
 neverallow platform_app fuse_device:chr_file *;
+
+#[BUGFIX]-MOD-BEGIN by T2M.ZhangJie,12/08/2020,10277814,
+allow platform_app nfc_service:service_manager find;
+#[BUGFIX]-MOD-END by T2M.ZhangJie
