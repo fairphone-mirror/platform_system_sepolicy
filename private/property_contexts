@@ -1225,6 +1225,3 @@ ro.gms.dck.eligible_wcc u:object_r:dck_prop:s0 exact int
 
 ###mediaserver 64 bit enable flag
 ro.mediaserver.64b.enable u:object_r:vendor_medsrv_set_64b:s0 exact bool
-
-##add for camera about  pkgname prop
-vendor.debug.camera.pkgname u:object_r:debug_prop:s0 exact string
