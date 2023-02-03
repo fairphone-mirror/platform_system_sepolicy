@@ -387,3 +387,4 @@ window                                    u:object_r:window_service:s0
 *                                         u:object_r:default_android_service:s0
 nfc_settings u:object_r:nfc_service:s0
 nfc.st_ext u:object_r:nfc_service:s0
+mmitest							  		  u:object_r:mmitest_service:s0
