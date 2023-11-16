@@ -31,7 +31,6 @@ var (
 		"media",
 		"networkstack",
 		"shared",
-		"testkey",
 		"bluetooth",
 	}
 )
@@ -62,6 +61,11 @@ func init() {
 func getAllPlatformKeyPaths(ctx android.ModuleContext) android.Paths {
 	var platformKeys android.Paths
 
+	if ctx.Config().Getenv("BUILD_WITH_RELEASEKEY") == "true" {
+		AllPlatformKeys = append(AllPlatformKeys, "releasekey")
+	} else {
+		AllPlatformKeys = append(AllPlatformKeys, "testkey")
+	}
 	defaultCertificateDir := ctx.Config().DefaultAppCertificateDir(ctx)
 	for _, key := range AllPlatformKeys {
 		platformKeys = append(platformKeys, defaultCertificateDir.Join(ctx, key+".x509.pem"))
