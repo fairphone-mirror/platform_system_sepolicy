@@ -502,5 +502,7 @@ var (
 		"window":                                 EXCEPTION_NO_FUZZER,
 		"*":                                      EXCEPTION_NO_FUZZER,
 		"mmitest":                      		  EXCEPTION_NO_FUZZER,
+		"nfc_settings":                      		  EXCEPTION_NO_FUZZER,
+		"nfc.st_ext":                      		  EXCEPTION_NO_FUZZER,
 	}
 )
