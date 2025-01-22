@@ -137,6 +137,9 @@ class ParseConfig(configparser.ConfigParser):
                 tag_path = os.path.expandvars(self.get(tag, option))
                 path = os.path.join(key_directory, tag_path)
 
+                if os.environ.get("BUILD_WITH_RELEASEKEY", "false") == "true" and "testkey" in path:
+                    path = path.replace("testkey", "releasekey")
+
                 keyMap[tag] = GenerateKeys(path)
 
                 # Multiple certificates may exist in
