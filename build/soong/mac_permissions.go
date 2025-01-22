@@ -31,7 +31,6 @@ var (
 		"media",
 		"networkstack",
 		"shared",
-		"testkey",
 		"bluetooth",
 	}
 )
@@ -61,6 +60,11 @@ func init() {
 
 func getAllPlatformKeyPaths(ctx android.ModuleContext) android.Paths {
 	var platformKeys android.Paths
+	if ctx.Config().Getenv("BUILD_WITH_RELEASEKEY") == "true" {
+		AllPlatformKeys = append(AllPlatformKeys, "releasekey")
+	} else {
+		AllPlatformKeys = append(AllPlatformKeys, "testkey")
+	}
 
 	defaultCertificateDir := ctx.Config().DefaultAppCertificateDir(ctx)
 	for _, key := range AllPlatformKeys {
@@ -104,8 +108,13 @@ func (m *macPermissionsModule) GenerateAndroidBuildActions(ctx android.ModuleCon
 		Implicits(platformKeys)
 
 	m.outputPath = android.PathForModuleOut(ctx, m.stem())
+	releaseType := ctx.Config().Getenv("BUILD_WITH_RELEASEKEY")
+	if releaseType == "" {
+		releaseType = "false"
+	}
 	rule.Command().Text("DEFAULT_SYSTEM_DEV_CERTIFICATE="+ctx.Config().DefaultAppCertificateDir(ctx).String()).
 		Text("MAINLINE_SEPOLICY_DEV_CERTIFICATES="+ctx.Config().MainlineSepolicyDevCertificatesDir(ctx).String()).
+		Text("BUILD_WITH_RELEASEKEY="+releaseType).
 		BuiltTool("insertkeys").
 		FlagWithArg("-t ", buildVariant(ctx)).
 		Input(m4Keys).
