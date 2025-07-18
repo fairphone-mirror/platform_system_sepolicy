@@ -296,6 +296,9 @@ type window_service, system_api_service, system_server_service, service_manager_
 type inputflinger_service, system_api_service, system_server_service, service_manager_type;
 type tethering_service, app_api_service, ephemeral_app_api_service, system_server_service, service_manager_type;
 type emergency_affordance_service, system_server_service, service_manager_type;
+starting_at_board_api(202504, `
+   type mmitest_service, app_api_service, ephemeral_app_api_service, system_server_service, service_manager_type;
+')
 
 ###
 ### HAL Services
